@@ -46,6 +46,26 @@ h1, h2, h3, h4 {
 .bg-dark-green { background-color: var(--primary-green); }
 .section-padding { padding: 70px 0; }
 
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    margin-top: 30px;
+}
+
+.gallery-item img {
+    display: block;
+    width: 100%;
+    height: 240px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+@media (max-width: 600px) {
+    .gallery-grid { gap: 10px; }
+    .gallery-item img { height: 150px; }
+}
+
 #reservasi {
     background-color: var(--primary-green);
     background-image: linear-gradient(rgba(18, 38, 28, .82), rgba(18, 38, 28, .82)), url("batik-neosantara.svg");
