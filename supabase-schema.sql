@@ -9,6 +9,7 @@ alter table public.neosantara_orders enable row level security;
 
 revoke all on public.neosantara_orders from anon, authenticated;
 grant insert on public.neosantara_orders to anon;
+grant insert on public.neosantara_orders to authenticated;
 grant select on public.neosantara_orders to authenticated;
 grant usage, select on sequence public.neosantara_orders_id_seq to anon, authenticated;
 
@@ -18,6 +19,13 @@ on public.neosantara_orders for insert to anon, authenticated
 with check (jsonb_typeof(order_data) = 'object');
 
 drop policy if exists "Signed in admins can read orders" on public.neosantara_orders;
-create policy "Signed in admins can read orders"
+create policy "Group members can read orders"
 on public.neosantara_orders for select to authenticated
-using (auth.uid() is not null);
+using ((auth.jwt() ->> 'email') in (
+    'neosantara_balam@gmail.com',
+    'neosantara_jakut@gmail.com',
+    'neosantara_makasar@gmail.com',
+    'neosantara_jaksel@gmail.com',
+    'neosantara_bekut@gmail.com',
+    'neosantara_bandung@gmail.com'
+));

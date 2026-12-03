@@ -1133,17 +1133,25 @@
         </div>
     </footer>
 
-    <!-- Audio latar saja; autoplay dicoba dan dilanjutkan setelah interaksi bila diblokir browser -->
-<audio id="bg-music" src="lagu-tiktok-neosantara.mp3" loop autoplay preload="auto"></audio>
-<script>
-    const bgMusic = document.getElementById("bg-music");
-    bgMusic.volume = 1;
-    const startBackgroundMusic = () => {
-        if (bgMusic.paused) bgMusic.play().catch(() => {});
-    };
-    startBackgroundMusic();
-    document.addEventListener("pointerdown", startBackgroundMusic, { once: true });
-    document.addEventListener("keydown", startBackgroundMusic, { once: true });
-</script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-config.js"></script>
+    <script src="script.js"></script>
+    <audio id="bg-music" src="lagu-tiktok-neosantara.mp3" autoplay loop preload="auto"></audio>
+    <script>
+        const bgMusic = document.getElementById("bg-music");
+        bgMusic.volume = 1;
+        const startBackgroundMusic = () => {
+            if (!bgMusic.paused) return;
+            bgMusic.play().catch(() => {});
+        };
+        const removeMusicStartListeners = () => {
+            document.removeEventListener("pointerdown", startBackgroundMusic, true);
+            document.removeEventListener("keydown", startBackgroundMusic, true);
+        };
+        bgMusic.addEventListener("playing", removeMusicStartListeners, { once: true });
+        document.addEventListener("pointerdown", startBackgroundMusic, true);
+        document.addEventListener("keydown", startBackgroundMusic, true);
+        startBackgroundMusic();
+    </script>
 </body>
 </html>

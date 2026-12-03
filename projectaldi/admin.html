@@ -11,20 +11,19 @@
         * { box-sizing: border-box; }
         body { margin: 0; min-height: 100vh; background: var(--cream); color: var(--ink); font-family: "Segoe UI", Arial, sans-serif; }
         button, input { font: inherit; }
-        .login-screen { min-height: 100vh; display: flex; flex-direction: column; align-items: center; gap: 44px; padding: 0 6px 36px; background: #fff; }
-        .login-header { width: 100%; min-height: 108px; display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 20px 30px; color: #e1b33c; background-color: #0b4b34; background-image: linear-gradient(100deg, #073725e8, #0b4b34cc), url("batik-neosantara.svg"); background-size: cover, 128px 128px; background-repeat: no-repeat, repeat; border: 1px solid #c99c4b; border-radius: 16px; }
-        .login-header h1 { margin: 0; color: #e1b33c; font: 700 36px Georgia, serif; }
-        .login-header a { color: #e1b33c; text-decoration: none; font-weight: 700; }
-        .login-header a:hover { text-decoration: underline; }
-        .login-card { width: min(100%, 1500px); min-height: 370px; display: grid; place-content: center; padding: 50px 24px; background-color: #0b4934; background-image: linear-gradient(135deg, #092f24e8, #0b4934d9), url("batik-neosantara.svg"); background-size: cover, 128px 128px; background-repeat: no-repeat, repeat; border: 1px solid #c99c4b; border-radius: 20px; box-shadow: 0 16px 40px #081d1480; text-align: center; }
-        .login-card h1 { margin: 0 0 8px; color: #171d19; font: 700 28px Georgia, serif; }
-        .login-card p { margin: 0 0 28px; color: #d7dfe1; font-size: 20px; }
-        .login-fields { display: flex; justify-content: center; align-items: center; gap: 18px; }
-        .login-card input { width: min(31vw, 325px); min-height: 60px; padding: 13px 16px; border: 1px solid #494949; border-radius: 6px; background: #242424; color: white; font-size: 18px; }
-        .login-card button { min-height: 58px; padding: 0 24px; border: 0; border-radius: 7px; background: #e3b827; color: #111; font-size: 18px; font-weight: 700; cursor: pointer; }
-        .login-card button:hover { background: #f0ca3d; }
-        #loginError { display: none; color: #ffd8d4; font-size: 14px; margin: 16px 0 0; }
-        @media(max-width: 720px) { .login-screen { gap: 24px; padding: 0 5px 24px; } .login-header { min-height: 82px; padding: 16px; } .login-header h1 { font-size: 23px; } .login-header a { font-size: 13px; } .login-card { min-height: 340px; padding: 34px 18px; } .login-card h1 { font-size: 23px; color: #f1ca51; } .login-card p { font-size: 16px; } .login-fields { flex-direction: column; gap: 11px; } .login-card input, .login-card button { width: 100%; min-height: 52px; font-size: 16px; } }
+        .login-screen { min-height: 100vh; display: grid; place-items: center; padding: 28px; background-color: #104a34; background-image: radial-gradient(ellipse at 18% 18%, #d8b56e2b, transparent 35%), linear-gradient(135deg, #092f24dc, #0b4934d9), url("batik-neosantara.svg"); background-size: auto, cover, 160px 160px; background-position: center, center, center; background-repeat: no-repeat, no-repeat, repeat; }
+        .login-card { width: min(100%, 586px); display: flex; flex-direction: column; align-items: center; padding: 48px 50px 52px; background: #fffdf8; border-radius: 30px; box-shadow: 0 22px 60px #082b1c55; text-align: center; }
+        .login-logo { width: 210px; height: 210px; display: grid; place-items: center; margin: 0 0 20px; overflow: hidden; border-radius: 22px; background: #fff; }
+        .login-logo img { width: 100%; height: 100%; object-fit: contain; }
+        .login-card h1 { margin: 0 0 10px; color: #123e2c; font-size: 36px; line-height: 1.2; font-weight: 750; }
+        .login-card > p { margin: 0 0 30px; color: #858780; font-size: 23px; }
+        .login-fields { width: 100%; display: grid; gap: 17px; }
+        .login-card input { width: 100%; min-height: 74px; padding: 16px 21px; border: 1px solid #deded6; border-radius: 16px; outline-color: #276749; background: #fff; color: #20231f; font-size: 22px; }
+        .login-card input::placeholder { color: #858780; }
+        .login-card button { width: 100%; min-height: 72px; padding: 14px 22px; border: 0; border-radius: 16px; background: #174d35; color: #fff; font-size: 23px; font-weight: 700; cursor: pointer; }
+        .login-card button:hover { background: #216344; }
+        #loginError { display: none; color: #a83128; font-size: 15px; margin: 18px 0 0; }
+        @media(max-width: 600px) { .login-screen { padding: 20px; } .login-card { padding: 35px 24px 38px; border-radius: 24px; } .login-logo { width: 170px; height: 170px; margin-bottom: 18px; } .login-card h1 { font-size: 30px; } .login-card > p { margin-bottom: 24px; font-size: 18px; } .login-card input { min-height: 62px; padding: 14px 17px; font-size: 18px; border-radius: 13px; } .login-card button { min-height: 62px; font-size: 19px; border-radius: 13px; } }
         #adminDashboardContent { min-height: 100vh; display: none; background-color: #f8f5ee; background-image: linear-gradient(#f8f5eee8, #f8f5eee8), url("batik-neosantara.svg"); background-size: cover, 128px 128px; background-repeat: no-repeat, repeat; background-attachment: fixed; }
         .sidebar { position: fixed; inset: 0 auto 0 0; width: 238px; display: flex; flex-direction: column; padding: 22px 14px; background-color: #0c4b34; background-image: linear-gradient(155deg, #12563dbc, #082f24dd), url("batik-neosantara.svg"), linear-gradient(155deg, #1e6345 0%, #174d35 48%, #0d3428 100%); background-size: cover, 128px 128px, cover; background-repeat: no-repeat, repeat, no-repeat; color: white; z-index: 3; overflow: hidden; border-right: 1px solid #d0ae6b66; box-shadow: 8px 0 28px #0b291a18; }
         .sidebar::before { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse at 15% 100%, #b58a4730, transparent 42%); }
@@ -122,19 +121,15 @@
 </head>
 <body>
     <section id="adminLoginBox" class="login-screen">
-        <header class="login-header">
-            <h1>NEOSANTARA MANAGEMENT</h1>
-            <a href="index.html">← Kembali ke Website Utama</a>
-        </header>
         <form class="login-card" onsubmit="checkAdminLogin(event)">
-            <h1>Dashboard Admin Pesanan Masuk</h1>
-            <p>Masuk dengan akun Supabase anggota kelompok.</p>
+            <div class="login-logo"><img src="logo.jpeg" alt="Logo Neosantara Traditional Food"></div>
+            <h1>Dashboard Admin</h1>
+            <p>Masuk untuk melihat aktivitas restoran.</p>
             <div class="login-fields">
-                <input type="email" id="adminEmail" placeholder="Email anggota kelompok" autocomplete="username" required>
-                <input type="password" id="adminPassword" placeholder="Kata Sandi Supabase" autocomplete="current-password" required>
+                <input type="password" id="adminPassword" placeholder="Kata sandi admin" autocomplete="current-password" required>
                 <button type="submit">Masuk Dashboard</button>
             </div>
-            <p id="loginError">Gagal masuk. Periksa email dan kata sandi.</p>
+            <p id="loginError">Gagal masuk. Periksa kata sandi admin dan koneksi server.</p>
         </form>
     </section>
 
@@ -255,19 +250,40 @@
             return `Rp ${moneyFormatter.format(value || 0)}`;
         }
 
+        async function requestSharedOrders() {
+            if (!window.supabaseConfigured || !window.supabaseClient) {
+                throw new Error('Supabase belum terkonfigurasi. Periksa koneksi dan supabase-config.js.');
+            }
+            const { data, error } = await window.supabaseClient
+                .from('neosantara_orders')
+                .select('order_data, created_at')
+                .order('created_at', { ascending: false });
+            if (error) throw new Error(error.message || 'Tidak bisa mengambil pesanan dari Supabase.');
+            return data || [];
+        }
+
         async function checkAdminLogin(event) {
             event.preventDefault();
-            if (!window.supabaseConfigured) {
-                document.getElementById('loginError').textContent = 'Supabase belum dikonfigurasi. Lengkapi supabase-config.js terlebih dahulu.';
-                document.getElementById('loginError').style.display = 'block';
-                return;
-            }
-            const email = document.getElementById('adminEmail').value;
             const password = document.getElementById('adminPassword').value;
-            const { error } = await window.supabaseClient.auth.signInWithPassword({ email, password });
-            if (error) {
+            try {
+                if (!window.supabaseConfigured || !window.supabaseClient) {
+                    throw new Error('Supabase belum terkonfigurasi. Periksa koneksi dan supabase-config.js.');
+                }
+                let signedIn = false;
+                for (const email of (window.SUPABASE_ADMIN_EMAILS || [])) {
+                    const { error } = await window.supabaseClient.auth.signInWithPassword({ email, password });
+                    if (!error) { signedIn = true; break; }
+                    if (error.status !== 400) throw new Error(error.message || 'Koneksi Supabase gagal.');
+                }
+                if (!signedIn) throw new Error('Kata sandi tidak cocok dengan akun anggota kelompok.');
+                const orders = await requestSharedOrders();
+                sharedOrders = orders.map(row => ({ ...row.order_data, dibuatPada: row.order_data?.dibuatPada || row.created_at }));
+            } catch (error) {
                 document.getElementById('loginError').style.display = 'block';
-                document.getElementById('loginError').textContent = error.message || 'Tidak bisa terhubung ke server.';
+                const message = error?.message || '';
+                document.getElementById('loginError').textContent = /failed to fetch|fetch failed|networkerror/i.test(message)
+                    ? 'Supabase belum terjangkau. Periksa Project URL, status proyek (Resume jika Paused), dan koneksi internet.'
+                    : message || 'Gagal masuk. Periksa kata sandi atau koneksi internet.';
                 return;
             }
             document.getElementById('loginError').style.display = 'none';
@@ -275,31 +291,22 @@
             document.getElementById('adminDashboardContent').style.display = 'block';
             document.getElementById('adminPassword').value = '';
             document.getElementById('todayLabel').textContent = new Date().toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
-            loadOrdersToTable();
+            renderDashboardOrders();
         }
-
-        // Pulihkan sesi login di perangkat ini.
-        if (window.supabaseConfigured) window.supabaseClient.auth.getSession().then(async ({ data }) => {
-            if (!data.session) return;
-            document.getElementById('adminLoginBox').style.display = 'none';
-            document.getElementById('adminDashboardContent').style.display = 'block';
-            document.getElementById('todayLabel').textContent = new Date().toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
-            await loadOrdersToTable();
-        }).catch(() => {});
 
         async function loadOrdersToTable() {
             try {
-                const { data, error } = await window.supabaseClient
-                    .from('neosantara_orders')
-                    .select('order_data, created_at')
-                    .order('created_at', { ascending: false });
-                if (error) throw error;
-                sharedOrders = Array.isArray(data) ? data.map(row => ({ ...row.order_data, dibuatPada: row.order_data.dibuatPada || row.created_at })) : [];
+                const orders = await requestSharedOrders();
+                sharedOrders = orders.map(row => ({ ...row.order_data, dibuatPada: row.order_data?.dibuatPada || row.created_at }));
             } catch (error) {
                 console.error('Gagal memuat pesanan bersama:', error);
                 document.getElementById('reservationSummary').textContent = error.message || 'Gagal terhubung ke server.';
                 return;
             }
+            renderDashboardOrders();
+        }
+
+        function renderDashboardOrders() {
             const orders = readOrders();
             const today = new Date();
             const todaysOrders = orders.filter(order => {
@@ -537,7 +544,7 @@
         }
 
         function logoutAdmin() {
-            window.supabaseClient.auth.signOut();
+            window.supabaseClient?.auth.signOut();
             document.getElementById('adminDashboardContent').style.display = 'none';
             document.getElementById('adminLoginBox').style.display = 'grid';
         }
