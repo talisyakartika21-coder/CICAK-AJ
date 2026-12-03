@@ -38,6 +38,7 @@
         .main { margin-left: 238px; padding: 24px clamp(18px, 3vw, 42px) 38px; }
         .topbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 8px 0 23px; border-bottom: 1px solid #e5e4dc; }
         .heading { display: flex; align-items: center; gap: 15px; }
+        .topbar-logo { width: 54px; height: 54px; flex: 0 0 54px; object-fit: contain; padding: 4px; border: 1px solid #e9e5da; border-radius: 13px; background: #fffdf8; }
         .menu-toggle { display: none; border: 0; background: transparent; color: var(--green); font-size: 25px; cursor: pointer; }
         .topbar h1 { font-size: 25px; margin: 0; color: #202720; }
         .topbar p { margin: 4px 0 0; font-size: 13px; color: var(--muted); }
@@ -154,6 +155,7 @@
             <header class="topbar">
                 <div class="heading">
                     <button class="menu-toggle" onclick="toggleSidebar()" aria-label="Buka menu">☰</button>
+                    <img class="topbar-logo" src="logo.jpeg" alt="Logo Neosantara">
                     <div><h1>Dashboard</h1><p>Ringkasan aktivitas pesanan NEOSANTARA</p></div>
                 </div>
                 <div class="profile">🟢 Admin</div>

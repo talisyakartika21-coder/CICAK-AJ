@@ -46,6 +46,13 @@ h1, h2, h3, h4 {
 .bg-dark-green { background-color: var(--primary-green); }
 .section-padding { padding: 70px 0; }
 
+#reservasi {
+    background-color: var(--primary-green);
+    background-image: linear-gradient(rgba(18, 38, 28, .82), rgba(18, 38, 28, .82)), url("batik-neosantara.svg");
+    background-size: cover, 128px 128px;
+    background-repeat: no-repeat, repeat;
+}
+
 /* Latar lembut bermotif batik untuk bagian halaman yang sebelumnya putih polos */
 #tentang,
 #ulasan,
@@ -493,6 +500,21 @@ footer {
     border: 1px solid var(--accent-gold);
     padding: 6px 16px;
     border-radius: 20px;
+}
+
+.owner-contact-label {
+    color: #fff;
+    margin: 24px 0 0;
+}
+
+.review-card {
+    display: flex;
+    flex-direction: column;
+}
+
+.review-card p:last-child {
+    width: 100%;
+    margin-top: auto;
 }
 
 .copyright {
